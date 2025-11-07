@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: laravel-vite-app
+    env: docker
+    plan: free
+    buildCommand: |
+      npm install --prefix frontend
+      npm run build --prefix frontend
+      cp -r frontend/dist/* public/
+      composer install --no-dev --optimize-autoloader
+      php artisan key:generate
+      php artisan config:cache
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        value: https://laravel-vite-app.onrender.com
